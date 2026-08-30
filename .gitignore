@@ -1,0 +1,21 @@
+```
+# Compiled and build artifacts
+*.nbt
+*.bin
+*.json
+
+# Dependencies
+vendor/
+
+# Logs and temp files
+*.log
+*.tmp
+
+# Editors
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+```
