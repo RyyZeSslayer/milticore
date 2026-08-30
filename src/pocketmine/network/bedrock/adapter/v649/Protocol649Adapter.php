@@ -1,0 +1,140 @@
+<?php
+
+/*
+ *               _ __             __   ____
+ *              / //__  __ _____ / /__/_  /_    ____ ___  ___
+ *             / // / / // // -_) //_/ / /_/ /\/\// -_(_-< / -_)
+ *            /_// \_, //_//\__/_/\_\____\__/___/\__/___/ \__/
+ *                /___/
+ *
+ * This file is part of CrystalCore.
+ *
+ * CrystalCore is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * @author CrystalTeam
+ * @link https://github.com/CrystalTeam/CrystalCore
+ * @license GNU Lesser General Public License v3.0
+ */
+
+declare(strict_types=1);
+
+namespace pocketmine\network\bedrock\adapter\v649;
+
+use Closure;
+use pocketmine\network\bedrock\adapter\ProtocolAdapter;
+use pocketmine\network\bedrock\adapter\v649\palette\BlockPalette as BlockPalette649;
+use pocketmine\network\bedrock\adapter\v649\palette\ItemPalette as ItemPalette649;
+use pocketmine\network\bedrock\adapter\v649\protocol as v649;
+use pocketmine\network\bedrock\palette\BlockPalette;
+use pocketmine\network\bedrock\protocol\DataPacket;
+use pocketmine\network\bedrock\protocol\LevelEventPacket;
+use pocketmine\network\bedrock\protocol\LevelSoundEventPacket;
+use pocketmine\network\bedrock\protocol\PacketPool;
+use pocketmine\network\bedrock\protocol\UpdateBlockPacket;
+use pocketmine\network\mcpe\RakLibInterface;
+use pocketmine\utils\Binary;
+use function property_exists;
+
+class Protocol649Adapter implements ProtocolAdapter{
+	public const PROTOCOL_VERSION = 649;
+
+	protected const PACKET_MAP = [
+		v649\ProtocolInfo::LOGIN_PACKET => v649\LoginPacket::class,
+	];
+
+	public function __construct(){
+		BlockPalette649::lazyInit();
+		ItemPalette649::lazyInit();
+	}
+
+	public function processClientToServer(string $buf) : ?DataPacket{
+		$offset = 0;
+		$pid = Binary::readUnsignedVarInt($buf, $offset);
+
+		if(isset(self::PACKET_MAP[$pid])){
+			$class = self::PACKET_MAP[$pid];
+
+			return new $class($buf);
+		}
+
+		$packet = PacketPool::getPacket($buf);
+		$this->processBlocks($packet, true);
+		return $packet;
+	}
+
+	public function processServerToClient(DataPacket $packet) : ?DataPacket{
+		$pid = $packet->pid();
+		if(isset(self::PACKET_MAP[$pid])){
+			$class = self::PACKET_MAP[$pid];
+
+			$pk = new $class();
+			foreach($packet as $k => $v){
+				if($k === "isEncoded" or $k === "wasDecoded" or $k === "buffer" or $k === "offset"){
+					continue;
+				}
+
+				if(property_exists($pk, $k)){
+					$pk->{$k} = $v;
+				}
+			}
+
+			return $pk;
+		}
+
+		$packet = clone $packet;
+		$this->processBlocks($packet, false);
+
+		$packet->isEncoded = false;
+		return $packet;
+	}
+
+	public function translateBlockId(int $runtimeId) : int{
+		BlockPalette::getLegacyFromRuntimeId($runtimeId, $id, $meta);
+		return BlockPalette649::getRuntimeFromLegacyId($id, $meta);
+	}
+
+	protected function processBlocks(DataPacket $packet, bool $clientToServer) : void{
+		if($clientToServer){
+			$c = function(int $runtimeId) : int{
+				BlockPalette649::getLegacyFromRuntimeId($runtimeId, $id, $meta);
+				return BlockPalette::getRuntimeFromLegacyId($id, $meta);
+			};
+
+			if(!$packet->wasDecoded){
+				$packet->decode();
+			}
+		}else{
+			$c = Closure::fromCallable([$this, 'translateBlockId']);
+		}
+
+		if($packet instanceof LevelSoundEventPacket){
+			if($packet->sound === LevelSoundEventPacket::SOUND_HIT or $packet->sound === LevelSoundEventPacket::SOUND_PLACE){
+				$packet->extraData = $c($packet->extraData);
+			}
+		}elseif($packet instanceof UpdateBlockPacket){
+			$packet->blockRuntimeId = $c($packet->blockRuntimeId);
+		}elseif($packet instanceof LevelEventPacket){
+			if($packet->evid === LevelEventPacket::EVENT_PARTICLE_PUNCH_BLOCK){
+				$face = $packet->data >> 24;
+				$packet->data = $c($packet->data & 0xffffff) | ($face << 24);
+			}elseif($packet->evid === LevelEventPacket::EVENT_PARTICLE_DESTROY){
+				$packet->data = $c($packet->data);
+			}
+		}
+	}
+
+	public function getChunkProtocol() : int{
+		return self::PROTOCOL_VERSION;
+	}
+
+	public function getProtocolVersion() : int{
+		return self::PROTOCOL_VERSION;
+	}
+
+	public function getRakNetProtocolVersion() : int{
+		return RakLibInterface::BEDROCK_RAKNET_PROTOCOL_VERSION;
+	}
+}
