@@ -1,65 +1,21 @@
 ```
 # Compiled and build artifacts
-*.pyc
-__pycache__/
-*.o
-*.obj
-*.class
-*.exe
-*.dll
-*.so
-*.a
-*.out
+*.nbt
+*.bin
+*.json
 
 # Dependencies
 vendor/
-node_modules/
-venv/
-.venv/
-.env
-.env.local
-*.env.*
 
 # Logs and temp files
 *.log
 *.tmp
 *.swp
-*.swo
 
 # Editors
 .vscode/
 .idea/
 
-# Coverage and testing
-.coverage
-coverage/
-htmlcov/
-
-# Distribution / packaging
-dist/
-build/
-target/
-*.tar.gz
-*.zip
-*.gz
-*.tar
-*.tgz
-*.bz2
-*.xz
-*.7z
-*.rar
-*.zst
-*.lz4
-*.lzh
-*.cab
-*.arj
-*.rpm
-*.deb
-*.Z
-*.lz
-*.lzo
-
-# OS generated files
-.DS_Store
-Thumbs.db
+# Original rules preserved
+*.log
 ```
