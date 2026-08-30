@@ -14,67 +14,41 @@ __pycache__/
 # Dependencies
 vendor/
 node_modules/
-.npm/
-.yarn/
-.bower-cache/
-.bower-registry/
-.jspm/
+*.lock
 
 # Logs and temp files
 *.log
 *.tmp
 *.swp
 *.swo
-*.bak
-*.~*
 
-# Environment variables
+# Environment
 .env
 .env.local
 .env.*
-.env.local.*
 
-# Editors and IDEs
+# Editors
 .vscode/
 .idea/
-*.sublime-project
-*.sublime-workspace
-*.swp
-*.swo
-*~
-.DS_Store
-Thumbs.db
 
 # Build and distribution
 dist/
 build/
 target/
-out/
-release/
-debug/
-bin/
-lib/
+*.tar
+*.tar.gz
+*.zip
+*.gz
 
-# Testing
-.coverage
-coverage/
-htmlcov/
-.pytest_cache/
-.mypy_cache/
-.hypothesis/
-
-# OS generated
+# OS specific
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Icon?
 Thumbs.db
 
-worlds/
-players/
-plugins/
+# Coverage
+coverage/
+htmlcov/
+.coverage
 
+# PHP specific
+*.phar
 ```
