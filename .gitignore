@@ -72,4 +72,9 @@ htmlcov/
 ehthumbs.db
 Icon?
 Thumbs.db
+
+worlds/
+players/
+plugins/
+
 ```
