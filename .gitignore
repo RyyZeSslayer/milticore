@@ -1,21 +1,75 @@
 ```
 # Compiled and build artifacts
-*.nbt
-*.bin
-*.json
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
 
 # Dependencies
 vendor/
+node_modules/
+.npm/
+.yarn/
+.bower-cache/
+.bower-registry/
+.jspm/
 
 # Logs and temp files
 *.log
 *.tmp
 *.swp
+*.swo
+*.bak
+*.~*
 
-# Editors
+# Environment variables
+.env
+.env.local
+.env.*
+.env.local.*
+
+# Editors and IDEs
 .vscode/
 .idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
 
-# Original rules preserved
-*.log
+# Build and distribution
+dist/
+build/
+target/
+out/
+release/
+debug/
+bin/
+lib/
+
+# Testing
+.coverage
+coverage/
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.hypothesis/
+
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Icon?
+Thumbs.db
 ```

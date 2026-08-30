@@ -56,6 +56,7 @@ use pocketmine\network\bedrock\adapter\v622\Protocol622Adapter;
 use pocketmine\network\bedrock\adapter\v630\Protocol630Adapter;
 use pocketmine\network\bedrock\adapter\v649\Protocol649Adapter;
 use pocketmine\network\bedrock\adapter\v662\Protocol662Adapter;
+use pocketmine\network\bedrock\adapter\v671\Protocol671Adapter;
 use pocketmine\network\bedrock\adapter\v2168\Protocol2168Adapter;
 use pocketmine\Server;
 use pocketmine\network\bedrock\protocol\ProtocolInfo;
@@ -94,6 +95,7 @@ final class ProtocolAdapterFactory{
 		630 => Protocol630Adapter::class,
 		649 => Protocol649Adapter::class,
 		662 => Protocol662Adapter::class,
+		671 => Protocol671Adapter::class,
 		2168 => Protocol2168Adapter::class,
 	];
 
