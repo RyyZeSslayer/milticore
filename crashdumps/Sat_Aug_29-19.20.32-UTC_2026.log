@@ -1,0 +1,120 @@
+AquaMine Crash Dump Sat Aug 29 19:20:32 UTC 2026
+
+Error: Failed to bind socket: Something else is already running on 0.0.0.0 19131
+Thread: 
+File: C:/Users/Павел/Desktop/AquaMine-update/src/raklib/generic/Socket
+Line: 69
+Type: raklib\generic\SocketException
+
+Code:
+[60] 		if($bindAddress->version === 6){
+[61] 			socket_set_option($this->socket, IPPROTO_IPV6, IPV6_V6ONLY, 1); //Don't map IPv4 to IPv6, the implementation can create another RakLib instance to handle IPv4
+[62] 		}
+[63] 
+[64] 		if(@socket_bind($this->socket, $bindAddress->ip, $bindAddress->port) === true){
+[65] 			$this->setSendBuffer(1024 * 1024 * 8)->setRecvBuffer(1024 * 1024 * 8);
+[66] 		}else{
+[67] 			$error = socket_last_error($this->socket);
+[68] 			if($error === SOCKET_EADDRINUSE){ //platform error messages aren't consistent
+[69] 				throw new SocketException("Failed to bind socket: Something else is already running on $bindAddress", $error);
+[70] 			}
+[71] 			throw new SocketException("Failed to bind to " . $bindAddress . ": " . trim(socket_strerror($error)), $error);
+[72] 		}
+[73] 		socket_set_nonblock($this->socket);
+[74] 	}
+[75] 
+[76] 	/**
+[77] 	 * @return InternetAddress
+[78] 	 */
+[79] 	public function getBindAddress() : InternetAddress{
+
+Backtrace:
+245
+96
+0
+
+AquaMine version: 1.5.2 #0 [Protocol 113; API 3.3.0]
+Git commit: 0000000000000000000000000000000000000000
+uname -a: Windows NT DESKTOP-845BV9M 10.0 build 26200 (Windows 11) AMD64
+PHP Version: 8.3.29
+Zend version: 4.3.29
+OS : WINNT, win
+
+Loaded plugins:
+
+----------------------REPORT THE DATA BELOW THIS LINE-----------------------
+
+===BEGIN CRASH DUMP===
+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
+hpQMRP8/qV7d3HLBbDZ8+/bf0+Y/fA==
+===END CRASH DUMP===
